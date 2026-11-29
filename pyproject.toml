@@ -10,7 +10,12 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [{ name = "oss_team08" }]
-dependencies = []
+dependencies = [
+  "numpy>=1.26",        # import numpy
+  "librosa>=0.10",      # import librosa  (audio I/O, pYIN, DTW)
+  "soundfile>=0.12",    # import soundfile (WAV/MP3 read and write)
+  "pretty_midi>=0.2.10",  # import pretty_midi (reference melodies from MIDI)
+]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Operating System :: OS Independent",
