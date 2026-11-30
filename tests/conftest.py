@@ -1,3 +1,4 @@
+# AI 자동 생성 초안 그대로 놔둬 놓음. 후에 조정
 """Shared test fixtures. Tests never read or write files in the repository."""
 import numpy as np
 import pytest

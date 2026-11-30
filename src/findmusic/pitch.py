@@ -1,30 +1,19 @@
-"""Pitch extraction: turn a waveform into a melody.
-
-Owner: 반영석 (bahnys1104erica-create)
-"""
+# 반영석 님 (파형 to 멜로디)
 from .constants import SAMPLE_RATE
 
-
 def extract_melody(y, sr=SAMPLE_RATE):
-    """Extract the sung melody as MIDI note numbers.
+    """
+    부른 멜로디를 MIDI 음표 번호로 추출함
+    FMIN_HZ(최저 hz), FMAX_HZ(최고 hz) 사이에서 알고리즘으로 음높이 추적하고 무성음(성대가 진동 안하는 소리) 프레임 제외한 뒤 FRAME_RATE로 리샘플링함
 
-    Pitch is tracked with pYIN between ``FMIN_HZ`` and ``FMAX_HZ``, unvoiced
-    frames are dropped, and the result is resampled to ``FRAME_RATE``.
+    인자:
+        y (numpy.ndarray): audio.preprocess에서 반환된 1차원 오디오 파형 배열
+        sr (int): y의 샘플링 레이트(Hz)
 
-    Args:
-        y (numpy.ndarray): 1-D waveform from ``audio.preprocess``.
-        sr (int): Sampling rate of ``y`` in Hz.
-
-    Returns:
-        numpy.ndarray: 1-D float array of MIDI note numbers (69.0 = A4),
-        one value per frame at ``FRAME_RATE``, voiced frames only.
+    리턴값:
+        numpy.ndarray: MIDI 음표 번호로 구성된 1차원 float 배열, 유성음(성대 진동하는 소리)만 포함하고 기준 프레임당 하나의 값만 가짐.
 
     Raises:
-        ValueError: If no voiced frame is found.
-
-    Examples:
-        >>> melody = extract_melody(preprocess(load_audio("hum.wav")))
-        >>> melody[:3]
-        array([60.1, 60.0, 62.2])
+        ValueError: 유성음 프레임을 못 찾는 경우
     """
     raise NotImplementedError

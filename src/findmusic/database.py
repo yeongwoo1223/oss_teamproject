@@ -1,70 +1,49 @@
-"""Reference database: melodies of the songs we can find, built from MIDI.
-
-Owner: 이호천 (js71607957)
-
-On disk a database is a folder with two files:
-``songs.json`` (list of {id, title, artist, url}) and
-``melodies.npz`` (one array per song id).
-"""
-
-
+# 이호천 님 (DB 밑바탕)
 def build_reference(midi_path):
-    """Read the melody track of a MIDI file as a reference melody.
+    """
+    MIDI 파일의 멜로디를 기준 멜로디로 읽어옴
 
-    Args:
-        midi_path (str | pathlib.Path): Path to a monophonic melody ``.mid`` file.
+    인자:
+        midi_path (str값, pathlib.Path): 단선율 멜로디(.mid) 파일 경로
 
-    Returns:
-        numpy.ndarray: 1-D float array of MIDI note numbers at ``FRAME_RATE``,
-        rests removed. Same format as ``pitch.extract_melody``.
+    리턴값:
+        numpy.ndarray: FRAME_RATE 간격으로 추출된 쉼표가 제거되어 있는 MIDI 음표 번호의 1차원 float.
 
-    Raises:
-        FileNotFoundError: If ``midi_path`` does not exist.
-        ValueError: If the file has no notes.
-
-    Examples:
-        >>> build_reference("midi/twinkle.mid")[:4]
-        array([60., 60., 60., 60.])
+    에러처리:
+        FileNotFoundError: midi_path 없을 때
+        ValueError: 파일에 음표 데이터가 없을 때
     """
     raise NotImplementedError
 
 
 def save_database(songs, path):
-    """Write songs to a database folder.
+    """
+    노래 데이터를 DB 폴더에 저장함
 
-    Args:
-        songs (list[dict]): Dicts with keys ``id``, ``title``, ``artist``,
-            ``url`` and ``melody`` (numpy.ndarray).
-        path (str | pathlib.Path): Folder to write. Created if missing.
+    인자:
+        songs (list[dict]): id, title, artist, url, melody 키를 포함하는 딕셔너리 리스트
+        path (str값, pathlib.Path): 데이터 저장하는 폴더 경로, 폴더가 없으면 생성
 
-    Returns:
-        pathlib.Path: The folder that was written.
+    리턴값:
+        pathlib.Path: 데이터가 저장된 폴더 경로
 
-    Raises:
-        ValueError: If two songs share the same ``id``.
-
-    Examples:
-        >>> save_database([{"id": "s1", "title": "T", "artist": "A", "url": "", "melody": m}], "db/")
-        PosixPath('db')
+    에러처리:
+        ValueError: 두 개 이상의 노래가 같은 id일 때
     """
     raise NotImplementedError
 
 
 def load_database(path):
-    """Load a database folder written by ``save_database``.
+    """
+    save_database로 저장된 데이터베이스 폴더를 불러옴
 
-    Args:
-        path (str | pathlib.Path): Folder with ``songs.json`` and ``melodies.npz``.
+    인자:
+        path (str값, pathlib.Path): songs.json 및 melodies.npz 파일이 있는 경로
 
-    Returns:
-        list[dict]: One dict per song with keys ``id``, ``title``, ``artist``,
-        ``url`` and ``melody``.
+    리턴값:
+        list[dict]: id,  title, artist, url, melody 키를 포함하는 노래별 딕셔너리 리스트
 
-    Raises:
-        FileNotFoundError: If either file is missing.
-
-    Examples:
-        >>> len(load_database("db/"))
-        48
+    에러처리:
+        FileNotFoundError: 두 파일 중 하나라도 누락되었을 때
     """
     raise NotImplementedError

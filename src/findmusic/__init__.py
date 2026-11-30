@@ -1,4 +1,5 @@
-"""findmusic: find a song from a hummed melody."""
+## FindMusic: 멜로디를 통해서 찾음.
+
 from .audio import load_audio, preprocess
 from .core import find_song
 from .database import build_reference, load_database, save_database

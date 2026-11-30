@@ -1,68 +1,51 @@
-"""Melody matching: compare a hummed melody with reference melodies.
-
-Owner: 신희찬 (shinhchn)
-"""
-
-
+# 신희찬 님 (노래 매칭시켜주는 핵심 함수)
 def normalize_melody(melody):
-    """Shift a melody so that its median pitch becomes 0.
+    """
+    멜로디 중간값(median) 음높이가 0이 되도록 이동시킴
 
-    Args:
-        melody (Sequence[float]): MIDI note numbers, one per frame.
+    인자:
+        melody (Sequence[float]): 프레임당 하나의 값을 가지는 MIDI 음표 번호
 
-    Returns:
-        numpy.ndarray: The melody shifted so that its median is 0.0.
+    리턴값:
+        numpy.ndarray: 중앙값이 0.0이 되도록 이동된 멜로디 배열
 
-    Raises:
-        ValueError: If ``melody`` is empty.
-
-    Examples:
-        >>> normalize_melody([60, 62, 64]).tolist()
-        [-2.0, 0.0, 2.0]
+    에러처리:
+        ValueError: melody가 비어있는 경우
     """
     raise NotImplementedError
 
 
 def match_score(query, reference):
-    """Score how well a hummed fragment matches any part of a reference melody.
+    """
+    허밍된 일부분의 기준 멜로디의 특정 구간과 얼마나 일치하는지 점수를 매김.
+    부분 시퀀스 DTW(Dynamic Time Warping)를 사용하므로, 쿼리가 기준 멜로디의 일부 구간만 일치해도 됨(키 차이도 이 함수에서 처리)
 
-    Uses subsequence DTW, so the query may match only a section of the
-    reference. Key differences are handled inside this function.
+    인자:
+        query (numpy.ndarray): pitch.extract_melody 에서 추출된 멜로디
+        reference (numpy.ndarray): database.build_reference 에서 생성된 기준 멜로디
 
-    Args:
-        query (numpy.ndarray): Melody from ``pitch.extract_melody``.
-        reference (numpy.ndarray): Melody from ``database.build_reference``.
+    리턴값:
+        float: 0.0에서 100.0 사이 유사도 점수. 잘 없지만 완전히 동일하다면 100.0을 반환
 
-    Returns:
-        float: Similarity from 0.0 to 100.0. Identical melodies give 100.0.
-
-    Raises:
-        ValueError: If either melody is empty.
-
-    Examples:
-        >>> match_score(np.array([60., 62., 64.]), np.array([55., 60., 62., 64., 65.]))
-        100.0
+    에러처리:
+        ValueError: 두 멜로디 중 하나라도 비어있을 때
     """
     raise NotImplementedError
 
 
 def rank_songs(query, database, top_k=3):
-    """Rank every song in the database by ``match_score``.
+    """
+    DB내의 모든 노래를 match_score 기준으로 순위 매김.
 
-    Args:
-        query (numpy.ndarray): Melody from ``pitch.extract_melody``.
-        database (list[dict]): Songs from ``database.load_database``.
-        top_k (int): Number of results to return.
+    인자:
+        query (numpy.ndarray): pitch.extract_melody에서 추출된 멜로디
+        database (list[dict]): database.load_database에서 불러온 노래 목록
+        top_k (int): 반환할 상위 결과 개수
 
-    Returns:
-        list[dict]: Up to ``top_k`` dicts with keys ``id``, ``title``,
-        ``artist``, ``url`` and ``score``, highest score first.
+    리턴값:
+        list[dict]: id, title, artist, url, score 키를 포함하는 최대 top_k개 딕셔너리 리스트(점수 높은 순)
 
-    Raises:
-        ValueError: If ``database`` is empty or ``top_k`` < 1.
-
-    Examples:
-        >>> rank_songs(query, load_database("db/"), top_k=1)[0]["title"]
-        'Twinkle Twinkle Little Star'
+    에러처리:
+        ValueError: database가 비어있거나 top_k가 1미만
     """
     raise NotImplementedError
