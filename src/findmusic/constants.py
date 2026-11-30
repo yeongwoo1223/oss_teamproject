@@ -1,13 +1,12 @@
-"""Shared constants. Every module reads these values; change them only in a chore PR."""
-
+#다 같이 하면서 조정해봐야할 거
 SAMPLE_RATE = 16000
-"""int: Sampling rate (Hz) of every waveform inside findmusic."""
+"""find music 내부 모든 오디오 파형에 적용시키는 샘플링 레이트(Hz, int)"""
 
 FRAME_RATE = 10
-"""int: Melody frames per second. Query and reference melodies both use this rate."""
+"""초당 멜로디 프레임 수; 검색 멜로디, 기준 멜로디가 사용함(int)"""
 
 FMIN_HZ = 65.0
-"""float: Lowest pitch to track (C2), for pitch extraction."""
+"""pitch extraction 시에 사용할 최저 음높이(C2, float)"""
 
 FMAX_HZ = 1047.0
-"""float: Highest pitch to track (C6), for pitch extraction."""
+"""pitch extraction 시에 사용할 최고 음높이(C6, float)"""
