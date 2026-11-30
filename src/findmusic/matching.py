@@ -1,4 +1,14 @@
 # 신희찬 님 (노래 매칭시켜주는 핵심 함수)
+import librosa
+import numpy as np
+
+# 평균 3반음 이상 틀리면 0점. 실제 녹음으로 나중에 조정
+MAX_COST = 3.0
+
+# 키 스캔 범위 (한 옥타브 위아래)
+KEY_SHIFTS = range(-12, 13)
+
+
 def normalize_melody(melody):
     """
     멜로디 중간값(median) 음높이가 0이 되도록 이동시킴
@@ -12,7 +22,20 @@ def normalize_melody(melody):
     에러처리:
         ValueError: melody가 비어있는 경우
     """
-    raise NotImplementedError
+    notes = np.asarray(melody, dtype=float)
+    if notes.size == 0:
+        raise ValueError("melody가 비어있음")
+    return notes - np.median(notes)
+
+
+def _dtw_cost(q, r, offset):
+    # r을 offset만큼 올린 뒤 q와 DTW로 맞췄을 때 프레임당 평균 음 차이
+    # 허밍이 원곡보다 길면 부분 매칭이 안 돼서 전체 DTW로 계산
+    subseq = len(q) <= len(r)
+    C = np.abs(q[:, None] - (r + offset)[None, :])
+    D, wp = librosa.sequence.dtw(C=C, subseq=subseq, backtrack=True)
+    total = D[-1].min() if subseq else D[-1, -1]
+    return total / len(q), wp
 
 
 def match_score(query, reference):
@@ -30,7 +53,18 @@ def match_score(query, reference):
     에러처리:
         ValueError: 두 멜로디 중 하나라도 비어있을 때
     """
-    raise NotImplementedError
+    q = normalize_melody(query)
+    r = normalize_melody(reference)
+
+    # 일부 구간만 부르면 중앙값이 곡 전체랑 달라서 키를 한 칸씩 옮겨보면서 제일 잘 맞는 키 찾기
+    cost, key = min((_dtw_cost(q, r, k)[0], k) for k in KEY_SHIFTS)
+
+    # 반음 사이로 부른 경우(예: +5.3) 맞춰진 경로에서 실제 차이로 한 번 더 보정
+    _, wp = _dtw_cost(q, r, key)
+    offset = key + float(np.median(q[wp[:, 0]] - (r[wp[:, 1]] + key)))
+    cost = min(cost, _dtw_cost(q, r, offset)[0])
+
+    return float(100.0 * max(0.0, 1.0 - cost / MAX_COST))
 
 
 def rank_songs(query, database, top_k=3):
