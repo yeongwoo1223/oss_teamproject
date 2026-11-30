@@ -66,21 +66,25 @@ print(results[0])   # {'title': ..., 'artist': ..., 'score': 92.4, 'url': ...}
 
 ## 4. Dependencies
 
-(예시)`pyproject.toml`의 `dependencies`와 같은 내용입니다.
+`pyproject.toml`의 `dependencies`와 같은 내용입니다.
 
-| 패키지 | 용도 | 라이선스 | 상태 |
+| 패키지 | import 이름 | 용도 | 라이선스 |
 |---|---|---|---|
-| (없음) | v0.1.0은 표준 라이브러리만 사용 | - | 현재 |
-| `numpy` | 멜로디 배열 계산 | BSD-3-Clause | 추가 예정 |
-| `librosa` | 오디오 읽기, 음높이 추출(pYIN), DTW | ISC | 추가 예정 |
-| `soundfile` | WAV/MP3 디코딩 | BSD-3-Clause | 추가 예정 |
-| `pretty_midi` | 원곡 MIDI에서 멜로디 추출 | MIT | 추가 예정 |
+| numpy | `numpy` | 멜로디 배열 계산 | BSD-3-Clause |
+| librosa | `librosa` | 오디오 읽기, 음높이 추출(pYIN), DTW | ISC |
+| soundfile | `soundfile` | WAV/MP3 읽기·쓰기 | BSD-3-Clause |
+| pretty_midi | `pretty_midi` | 원곡 MIDI에서 멜로디 추출 | MIT |
 
-모든 의존성은 MIT 라이선스와 함께 사용할 수 있는 허용적(permissive) 라이선스입니다. GPL 계열은 사용하지 않습니다.
+모두 MIT 라이선스와 함께 쓸 수 있는 허용적(permissive) 라이선스입니다. 테스트에는 `pytest`를 사용합니다.
 
 ## 5. Tests
 
-TODO (later in this course)
+테스트는 `tests/` 폴더에 있으며 pytest로 실행합니다. 저장소 루트에서:
+
+```bash
+pip install -e . pytest
+pytest
+```
 
 ## 6. Documentation
 

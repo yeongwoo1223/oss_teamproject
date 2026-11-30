@@ -1,56 +1,29 @@
-"""Core functions of FindMusic. The functions below are reference examples; we will replace them with our own in Week 11."""
+"""End-to-end search: one function that runs the whole pipeline.
+
+Owner: 김영우 (yeongwoo1223)
+"""
+from .constants import SAMPLE_RATE
 
 
-def resize(path, width):
-    """Resize an image to the given width, keeping its aspect ratio.
+def find_song(path, database, top_k=3):
+    """Find the songs that best match a hummed recording.
+
+    Runs ``load_audio`` -> ``preprocess`` -> ``extract_melody`` -> ``rank_songs``.
 
     Args:
-        path (str): Path to the input image file.
-        width (int): Target width in pixels. Must be positive.
+        path (str | pathlib.Path): Recording of the user humming (.wav or .mp3).
+        database (list[dict]): Songs from ``database.load_database``.
+        top_k (int): Number of results to return.
 
     Returns:
-        PIL.Image.Image: The resized image. The height is computed
-        from the original aspect ratio.
+        list[dict]: Results from ``matching.rank_songs``, best match first.
 
     Raises:
-        ValueError: If ``width`` is not a positive integer.
+        FileNotFoundError: If ``path`` does not exist.
+        ValueError: If no melody can be extracted from the recording.
 
     Examples:
-        >>> resize("examples/clock.png", 200).size
-        (200, 100)
-    """
-    raise NotImplementedError
-
-
-def crop(path, box):
-    """Crop an image to a rectangle.
-
-    Args:
-        path (str): Path to the input image file.
-        box (tuple[int, int, int, int]): (left, top, right, bottom) in pixels.
-
-    Returns:
-        PIL.Image.Image: The cropped image.
-
-    Examples:
-        >>> crop("examples/clock.png", (0, 0, 100, 100)).size
-        (100, 100)
-    """
-    raise NotImplementedError
-
-
-def grayscale(path, out):
-    """Save a grayscale copy of an image. The original file is not changed.
-
-    Args:
-        path (str): Path to the input image file.
-        out (str): Path of the new grayscale file. Must differ from ``path``.
-
-    Returns:
-        str: The path of the file that was written.
-
-    Examples:
-        >>> grayscale("examples/clock.png", "clock_gray.png")
-        'clock_gray.png'
+        >>> find_song("hum.wav", load_database("db/"), top_k=1)[0]["score"]
+        92.4
     """
     raise NotImplementedError
