@@ -82,4 +82,21 @@ def rank_songs(query, database, top_k=3):
     에러처리:
         ValueError: database가 비어있거나 top_k가 1미만
     """
-    raise NotImplementedError
+    if not database:
+        raise ValueError("database가 비어있음")
+    if top_k < 1:
+        raise ValueError("top_k는 1 이상이어야 함")
+
+    results = []
+    for song in database:
+        results.append({
+            "id": song["id"],
+            "title": song["title"],
+            "artist": song["artist"],
+            "url": song["url"],
+            "score": match_score(query, song["melody"]),
+        })
+
+    # 점수 높은 순, 점수가 같으면 DB에 들어있는 순서 유지
+    results.sort(key=lambda x: x["score"], reverse=True)
+    return results[:top_k]

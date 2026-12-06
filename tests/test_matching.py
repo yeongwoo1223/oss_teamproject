@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from findmusic import match_score, normalize_melody
+from findmusic import match_score, normalize_melody, rank_songs
 
 
 # normalize_melody
@@ -47,3 +47,51 @@ def test_score_other_song_lower(twinkle):
 def test_score_empty(twinkle):
     with pytest.raises(ValueError):
         match_score([], twinkle)
+
+
+# rank_songs
+def _make_db(twinkle):
+    return [
+        {"id": "down", "title": "내려가는 음", "artist": "test", "url": "", "melody": np.arange(72, 52, -1.0)},
+        {"id": "twinkle", "title": "Twinkle Twinkle Little Star", "artist": "test", "url": "", "melody": twinkle},
+        {"id": "up", "title": "올라가는 음", "artist": "test", "url": "", "melody": np.arange(52, 72, 1.0)},
+    ]
+
+
+def test_rank_finds_right_song(twinkle):
+    # 키 바꿔서 일부만 불러도 1등이 원곡이어야 함
+    result = rank_songs(twinkle[6:20] + 3, _make_db(twinkle), top_k=1)
+    assert result[0]["id"] == "twinkle"
+
+
+def test_rank_sorted_and_top_k(twinkle):
+    result = rank_songs(twinkle, _make_db(twinkle), top_k=2)
+    assert len(result) == 2
+    assert result[0]["score"] >= result[1]["score"]
+
+
+def test_rank_top_k_bigger_than_db(twinkle):
+    assert len(rank_songs(twinkle, _make_db(twinkle), top_k=10)) == 3
+
+
+def test_rank_result_keys(twinkle):
+    result = rank_songs(twinkle, _make_db(twinkle))[0]
+    assert set(result) == {"id", "title", "artist", "url", "score"}
+
+
+def test_rank_empty_database(twinkle):
+    with pytest.raises(ValueError):
+        rank_songs(twinkle, [])
+
+
+def test_rank_bad_top_k(twinkle):
+    with pytest.raises(ValueError):
+        rank_songs(twinkle, _make_db(twinkle), top_k=0)
+
+
+def test_rank_keeps_db_order_on_tie(twinkle):
+    # 점수가 같으면 DB에 먼저 들어있는 곡이 앞에 와야 함
+    db = _make_db(twinkle)
+    db.insert(0, {**db[1], "id": "twinkle_copy"})
+    result = rank_songs(twinkle, db, top_k=2)
+    assert [r["id"] for r in result] == ["twinkle_copy", "twinkle"]
