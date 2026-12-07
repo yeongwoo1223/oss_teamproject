@@ -1,4 +1,11 @@
 # 이호천 님 (DB 밑바탕)
+from pathlib import Path
+
+import numpy as np
+import pretty_midi
+
+from .constants import FRAME_RATE
+
 def build_reference(midi_path):
     """
     MIDI 파일의 멜로디를 기준 멜로디로 읽어옴
@@ -13,7 +20,39 @@ def build_reference(midi_path):
         FileNotFoundError: midi_path 없을 때
         ValueError: 파일에 음표 데이터가 없을 때
     """
-    raise NotImplementedError
+    midi_path = Path(midi_path)
+
+    if not midi_path.exists():
+        raise FileNotFoundError(midi_path)
+
+    midi = pretty_midi.PrettyMIDI(str(midi_path))
+
+    tracks = [
+        inst for inst in midi.instruments
+        if not inst.is_drum and inst.notes
+    ]
+
+    if not tracks:
+        raise ValueError("MIDI file has no notes")
+
+    track = max(tracks, key=lambda inst: len(inst.notes))
+
+    times = np.arange(
+        int(midi.get_end_time() * FRAME_RATE)
+    ) / FRAME_RATE
+
+    melody = []
+
+    for t in times:
+        sounding = [
+            note.pitch for note in track.notes
+            if note.start <= t < note.end
+        ]
+
+        if sounding:
+            melody.append(max(sounding))
+
+    return np.asarray(melody, dtype=float)
 
 
 def save_database(songs, path):
