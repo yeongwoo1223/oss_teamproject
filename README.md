@@ -58,7 +58,7 @@ help(findmusic.core)        # 각 함수의 docstring 확인
 ```python
 from findmusic import load_audio, extract_melody, normalize_melody, rank_songs
 
-y, sr = load_audio("hum.wav")                         # 1. 녹음 파일 읽기
+y = load_audio("hum.wav")                         # 1. 녹음 파일 읽기
 query = normalize_melody(extract_melody(y, sr))       # 2~3. 멜로디 추출, 정규화
 results = rank_songs(query, database="songs/", top_k=3)   # 4. DB와 비교
 print(results[0])   # {'title': ..., 'artist': ..., 'score': 92.4, 'url': ...}
