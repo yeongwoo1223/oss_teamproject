@@ -1,10 +1,12 @@
-# 이호천 님 (DB 밑바탕)
+
+import json
 from pathlib import Path
 
 import numpy as np
 import pretty_midi
 
 from .constants import FRAME_RATE
+
 
 def build_reference(midi_path):
     """
@@ -69,7 +71,38 @@ def save_database(songs, path):
     에러처리:
         ValueError: 두 개 이상의 노래가 같은 id일 때
     """
-    raise NotImplementedError
+    path = Path(path)
+    path.mkdir(parents=True, exist_ok=True)
+
+    ids = [song["id"] for song in songs]
+
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate song IDs")
+
+    metadata = []
+    melodies = {}
+
+    for song in songs:
+        metadata.append({
+            "id": song["id"],
+            "title": song["title"],
+            "artist": song["artist"],
+            "url": song["url"],
+        })
+
+        melodies[song["id"]] = np.asarray(
+            song["melody"], dtype=float
+        )
+
+    with open(path / "songs.json", "w", encoding="utf-8") as f:
+        json.dump(metadata, f, ensure_ascii=False, indent=2)
+
+    np.savez_compressed(
+        path / "melodies.npz",
+        **melodies
+    )
+
+    return path
 
 
 def load_database(path):
@@ -80,9 +113,35 @@ def load_database(path):
         path (str값, pathlib.Path): songs.json 및 melodies.npz 파일이 있는 경로
 
     리턴값:
-        list[dict]: id,  title, artist, url, melody 키를 포함하는 노래별 딕셔너리 리스트
+        list[dict]: id, title, artist, url, melody 키를 포함하는 노래별 딕셔너리 리스트
 
     에러처리:
         FileNotFoundError: 두 파일 중 하나라도 누락되었을 때
     """
-    raise NotImplementedError
+    path = Path(path)
+
+    songs_path = path / "songs.json"
+    melodies_path = path / "melodies.npz"
+
+    if not songs_path.exists():
+        raise FileNotFoundError(songs_path)
+
+    if not melodies_path.exists():
+        raise FileNotFoundError(melodies_path)
+
+    with open(songs_path, "r", encoding="utf-8") as f:
+        metadata = json.load(f)
+
+    songs = []
+
+    with np.load(melodies_path, allow_pickle=False) as data:
+        for song in metadata:
+            songs.append({
+                "id": song["id"],
+                "title": song["title"],
+                "artist": song["artist"],
+                "url": song["url"],
+                "melody": data[song["id"]].copy(),
+            })
+
+    return songs

@@ -1,7 +1,13 @@
+
 import pretty_midi
 import pytest
+import numpy as np
 
-from findmusic import build_reference
+from findmusic import (
+    build_reference,
+    save_database,
+    load_database,
+)
 
 
 def _write_midi(path, notes, seconds_per_note=0.5):
@@ -45,3 +51,55 @@ def test_build_reference_rejects_empty_midi(tmp_path):
 
     with pytest.raises(ValueError):
         build_reference(path)
+
+
+# save_database and load_database tests
+def test_save_and_load_database(tmp_path):
+    songs = [{
+        "id": "song1",
+        "title": "테스트 곡",
+        "artist": "테스트 가수",
+        "url": "https://example.com",
+        "melody": np.array([60, 62, 64])
+    }]
+
+    save_database(songs, tmp_path)
+    loaded = load_database(tmp_path)
+
+    assert len(loaded) == 1
+    assert loaded[0]["id"] == "song1"
+    assert loaded[0]["title"] == "테스트 곡"
+    assert loaded[0]["artist"] == "테스트 가수"
+    assert loaded[0]["url"] == "https://example.com"
+
+    np.testing.assert_array_equal(
+        loaded[0]["melody"],
+        songs[0]["melody"]
+    )
+
+
+def test_save_database_duplicate_ids(tmp_path):
+    songs = [
+        {
+            "id": "song1",
+            "title": "A",
+            "artist": "A",
+            "url": "",
+            "melody": [60]
+        },
+        {
+            "id": "song1",
+            "title": "B",
+            "artist": "B",
+            "url": "",
+            "melody": [62]
+        }
+    ]
+
+    with pytest.raises(ValueError):
+        save_database(songs, tmp_path)
+
+
+def test_load_database_missing_file(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        load_database(tmp_path)
