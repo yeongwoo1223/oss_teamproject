@@ -1,8 +1,4 @@
-# 김영우 님 (전체 사용하는 함수)
-from .constants import SAMPLE_RATE
-
-def find_song(path, database, top_k=3):
-    """
+""" 김영우(yeongwoo1223)
     녹음과 가장 일치하는 노래를 찾아줌
     load_audio -> preprocess -> extract_melody -> rank_songs 순서로 실행시킴
 
@@ -18,4 +14,16 @@ def find_song(path, database, top_k=3):
         FileNotFoundError: path에 해당 파일 없을 때
         ValueError: 녹음 파일에서 멜로디를 찾을 수 없을 때
     """
-    raise NotImplementedError
+
+from .audio import load_audio, preprocess
+from .constants import SAMPLE_RATE
+from .matching import rank_songs
+from .pitch import extract_melody
+
+
+def find_song(path, database, top_k=3):
+    
+    y = load_audio(path, sr=SAMPLE_RATE)
+    y = preprocess(y, sr=SAMPLE_RATE)
+    melody = extract_melody(y, sr=SAMPLE_RATE)
+    return rank_songs(melody, database, top_k=top_k)
