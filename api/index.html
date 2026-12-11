@@ -1,0 +1,2289 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://yeongwoo1223.github.io/oss_teamproject/api/">
+      
+      
+        <link rel="prev" href="../team-rules/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>API - oss_teamproject</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="oss_teamproject" class="md-header__button md-logo" aria-label="oss_teamproject" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            oss_teamproject
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="oss_teamproject" class="md-nav__button md-logo" aria-label="oss_teamproject" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    oss_teamproject
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../team-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        core
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.audio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        audio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.audio.load_audio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_audio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.audio.preprocess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        preprocess
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.pitch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pitch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.pitch.extract_melody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        extract_melody
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.matching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        matching
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.matching.match_score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        match_score
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.matching.normalize_melody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        normalize_melody
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.matching.rank_songs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rank_songs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.database.build_reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build_reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.database.load_database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.database.save_database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        save_database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        constants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.constants.FMAX_HZ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FMAX_HZ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.constants.FMIN_HZ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FMIN_HZ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.constants.FRAME_RATE" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FRAME_RATE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.constants.SAMPLE_RATE" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SAMPLE_RATE
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        core
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.audio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        audio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.audio.load_audio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_audio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.audio.preprocess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        preprocess
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.pitch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pitch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.pitch.extract_melody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        extract_melody
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.matching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        matching
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.matching.match_score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        match_score
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.matching.normalize_melody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        normalize_melody
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.matching.rank_songs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rank_songs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.database.build_reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build_reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.database.load_database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.database.save_database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        save_database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        constants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.constants.FMAX_HZ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FMAX_HZ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.constants.FMIN_HZ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FMIN_HZ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.constants.FRAME_RATE" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FRAME_RATE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findmusic.constants.SAMPLE_RATE" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SAMPLE_RATE
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="api">API</h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="findmusic.core"></a>
+    <div class="doc doc-contents first">
+
+        <p>김영우(yeongwoo1223)
+녹음과 가장 일치하는 노래를 찾아줌
+load_audio -&gt; preprocess -&gt; extract_melody -&gt; rank_songs 순서로 실행시킴</p>
+
+
+<details class="인자" open>
+  <summary>인자</summary>
+  <p>path (str값, pathlib.Path): 사용자 녹음 파일 경로
+database (list[dict]): database.load_database에서 불러온 노래 목록
+top_k (int): 반환하게 될 상위 결과의 개수</p>
+</details>
+
+<details class="리턴값" open>
+  <summary>리턴값</summary>
+  <p>list[dict]: matching.rank_songs의 결과 리스트(일치도 높은 순 정렬)</p>
+</details>
+
+<details class="에러-처리" open>
+  <summary>에러 처리</summary>
+  <p>FileNotFoundError: path에 해당 파일 없을 때
+ValueError: 녹음 파일에서 멜로디를 찾을 수 없을 때</p>
+</details>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="findmusic.audio"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="findmusic.audio.load_audio" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">load_audio</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">SAMPLE_RATE</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>wav, mp3 파일의 오디오 파형을 1차원 오디오 파형으로 뽑아내는 함수 필요</p>
+
+
+<details class="인자" open>
+  <summary>인자</summary>
+  <p>path (str값, pathlib.Path): .wav나 .mp3 파일 경로
+sr (int값): 목표 샘플링 레이트(Hz)</p>
+</details>
+
+<details class="리턴값" open>
+  <summary>리턴값</summary>
+  <p>numpy.ndarray: [-1.0, 1.0] 범위 1차원 float32의 파형 배열</p>
+</details>
+
+<details class="에러처리" open>
+  <summary>에러처리</summary>
+  <p>FileNotFoundError: 경로 존재 안할 때
+ValueError: .wav나 .mp3가 아닐 때</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/findmusic/audio.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_audio</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">SAMPLE_RATE</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    wav, mp3 파일의 오디오 파형을 1차원 오디오 파형으로 뽑아내는 함수 필요</span>
+
+<span class="sd">    인자:</span>
+<span class="sd">        path (str값, pathlib.Path): .wav나 .mp3 파일 경로</span>
+<span class="sd">        sr (int값): 목표 샘플링 레이트(Hz)</span>
+
+<span class="sd">    리턴값:</span>
+<span class="sd">        numpy.ndarray: [-1.0, 1.0] 범위 1차원 float32의 파형 배열</span>
+
+<span class="sd">    에러처리:</span>
+<span class="sd">        FileNotFoundError: 경로 존재 안할 때</span>
+<span class="sd">        ValueError: .wav나 .mp3가 아닐 때</span>
+<span class="sd">    """</span>
+
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Audio file not found: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Path must point to a file: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">".wav"</span><span class="p">,</span> <span class="s2">".mp3"</span><span class="p">}:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Only WAV and MP3 files are supported."</span><span class="p">)</span>
+
+    <span class="c1"># 3. 샘플링률이 양의 정수인지 검사한다.</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sr</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sr</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">sr</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"sr must be a positive integer."</span><span class="p">)</span>
+
+    <span class="c1"># 4. 파일을 읽으면서 모노 변환과 리샘플링을 수행한다.</span>
+    <span class="n">y</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">load</span><span class="p">(</span>
+        <span class="n">path</span><span class="p">,</span>
+        <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">,</span>
+        <span class="n">mono</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 5. 읽어 온 데이터가 유효한지 검사한다.</span>
+    <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Audio file contains no samples."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Audio contains NaN or infinite values."</span><span class="p">)</span>
+
+    <span class="c1"># 6. 범위를 초과하면 전체 파형을 같은 비율로 축소한다.</span>
+    <span class="n">peak</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">peak</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">y</span> <span class="o">/</span> <span class="n">peak</span>
+
+    <span class="k">return</span> <span class="n">y</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="findmusic.audio.preprocess" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">preprocess</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">SAMPLE_RATE</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>무음 구간 처리 및 진폭 1.0으로 정규화(전처리)</p>
+
+
+<details class="인자" open>
+  <summary>인자</summary>
+  <p>y (numpy.ndarray): load_audio에서 반환된 1차원 오디오 파형 배열
+sr (int): y의 샘플링 레이트(Hz)</p>
+</details>
+
+<details class="리턴값" open>
+  <summary>리턴값</summary>
+  <p>numpy.ndarray: 전처리된 1차원 float32의 파형 배열</p>
+</details>
+
+<details class="에러처리" open>
+  <summary>에러처리</summary>
+  <p>ValueError: y가 없거나 무음만 있을 때</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/findmusic/audio.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">preprocess</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">SAMPLE_RATE</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    무음 구간 처리 및 진폭 1.0으로 정규화(전처리)</span>
+
+<span class="sd">    인자:</span>
+<span class="sd">        y (numpy.ndarray): load_audio에서 반환된 1차원 오디오 파형 배열</span>
+<span class="sd">        sr (int): y의 샘플링 레이트(Hz)</span>
+
+<span class="sd">    리턴값:</span>
+<span class="sd">        numpy.ndarray: 전처리된 1차원 float32의 파형 배열</span>
+
+<span class="sd">    에러처리:</span>
+<span class="sd">        ValueError: y가 없거나 무음만 있을 때</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sr</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sr</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">sr</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"sr must be a positive integer."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">iscomplexobj</span><span class="p">(</span><span class="n">y</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"y must contain real-valued samples."</span><span class="p">)</span>
+
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"y must be a 1-D waveform."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"y must not be empty."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"y contains NaN or infinite values."</span><span class="p">)</span>
+
+    <span class="c1"># 2. 완전한 무음인지 확인한다.</span>
+    <span class="n">peak</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">peak</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"y contains only silence."</span><span class="p">)</span>
+
+    <span class="c1"># 3. 매우 작은 소리에서도 무음 검사가 안정적으로 동작하도록</span>
+    <span class="c1">#    임시로 최대 진폭을 1로 맞춘다.</span>
+    <span class="n">scaled</span> <span class="o">=</span> <span class="n">y</span> <span class="o">/</span> <span class="n">peak</span>
+
+    <span class="c1"># 4. 약 32ms 구간을 10ms 간격으로 검사한다.</span>
+    <span class="n">frame_length</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sr</span> <span class="o">*</span> <span class="mf">0.032</span><span class="p">))</span>
+    <span class="n">hop_length</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sr</span> <span class="o">*</span> <span class="mf">0.010</span><span class="p">))</span>
+
+    <span class="n">trimmed</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">effects</span><span class="o">.</span><span class="n">trim</span><span class="p">(</span>
+        <span class="n">scaled</span><span class="p">,</span>
+        <span class="n">top_db</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
+        <span class="n">frame_length</span><span class="o">=</span><span class="n">frame_length</span><span class="p">,</span>
+        <span class="n">hop_length</span><span class="o">=</span><span class="n">hop_length</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 5. 잘라 낸 결과도 유효한지 확인한다.</span>
+    <span class="k">if</span> <span class="n">trimmed</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No audio remains after trimming."</span><span class="p">)</span>
+
+    <span class="n">trimmed_peak</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">trimmed</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">trimmed_peak</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Only silence remains after trimming."</span><span class="p">)</span>
+
+    <span class="c1"># 6. 최종 결과의 최대 진폭을 1로 맞춘다.</span>
+    <span class="n">clean</span> <span class="o">=</span> <span class="n">trimmed</span> <span class="o">/</span> <span class="n">trimmed_peak</span>
+
+    <span class="k">return</span> <span class="n">clean</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="findmusic.pitch"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="findmusic.pitch.extract_melody" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">extract_melody</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">SAMPLE_RATE</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>1차원 파형에서 유성음의 MIDI 음표 번호 배열을 추출함.</p>
+<p>pYIN으로 약 10ms 간격의 기본 주파수를 추적한 뒤 MIDI 번호로
+변환함. 100 // FRAME_RATE개씩 묶어 유성음의 중앙값을 구하고,
+무성음만 포함한 묶음은 결과에서 제외함.</p>
+
+
+<details class="인자" open>
+  <summary>인자</summary>
+  <p>y (numpy.ndarray): audio.preprocess가 반환한 1차원 실수 파형
+sr (int): 파형의 샘플링 레이트(Hz)</p>
+</details>
+
+<details class="리턴값" open>
+  <summary>리턴값</summary>
+  <p>numpy.ndarray: MIDI 음표 번호로 구성된 1차원 float 배열</p>
+</details>
+
+<details class="에러처리" open>
+  <summary>에러처리</summary>
+  <p>ValueError: 샘플링 레이트나 파형이 유효하지 않거나 유성음이 없는 경우</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/findmusic/pitch.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">extract_melody</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">SAMPLE_RATE</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""1차원 파형에서 유성음의 MIDI 음표 번호 배열을 추출함.</span>
+
+<span class="sd">    pYIN으로 약 10ms 간격의 기본 주파수를 추적한 뒤 MIDI 번호로</span>
+<span class="sd">    변환함. 100 // FRAME_RATE개씩 묶어 유성음의 중앙값을 구하고,</span>
+<span class="sd">    무성음만 포함한 묶음은 결과에서 제외함.</span>
+
+<span class="sd">    인자:</span>
+<span class="sd">        y (numpy.ndarray): audio.preprocess가 반환한 1차원 실수 파형</span>
+<span class="sd">        sr (int): 파형의 샘플링 레이트(Hz)</span>
+
+<span class="sd">    리턴값:</span>
+<span class="sd">        numpy.ndarray: MIDI 음표 번호로 구성된 1차원 float 배열</span>
+
+<span class="sd">    에러처리:</span>
+<span class="sd">        ValueError: 샘플링 레이트나 파형이 유효하지 않거나 유성음이 없는 경우</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sr</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sr</span><span class="p">,</span> <span class="n">numbers</span><span class="o">.</span><span class="n">Integral</span><span class="p">)</span> <span class="ow">or</span> <span class="n">sr</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"sr must be an integer of at least 100."</span><span class="p">)</span>
+    <span class="n">sr</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">sr</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">FMAX_HZ</span> <span class="o">&gt;</span> <span class="n">sr</span> <span class="o">/</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"sr must be at least twice FMAX_HZ."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">iscomplexobj</span><span class="p">(</span><span class="n">y</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"y must contain real-valued samples."</span><span class="p">)</span>
+
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"y must be a 1-D waveform."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"y must not be empty."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"y contains NaN or infinite values."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">size</span> <span class="o">*</span> <span class="n">FRAME_RATE</span> <span class="o">&lt;</span> <span class="n">sr</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"y is shorter than one melody frame."</span><span class="p">)</span>
+
+    <span class="n">f0</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">pyin</span><span class="p">(</span>
+        <span class="n">y</span><span class="p">,</span>
+        <span class="n">fmin</span><span class="o">=</span><span class="n">FMIN_HZ</span><span class="p">,</span>
+        <span class="n">fmax</span><span class="o">=</span><span class="n">FMAX_HZ</span><span class="p">,</span>
+        <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">,</span>
+        <span class="n">hop_length</span><span class="o">=</span><span class="n">sr</span> <span class="o">//</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="n">frame_length</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">sr</span> <span class="o">/</span> <span class="n">FMIN_HZ</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="n">fill_na</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">notes</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">hz_to_midi</span><span class="p">(</span><span class="n">f0</span><span class="p">)</span>
+    <span class="n">block</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">//</span> <span class="n">FRAME_RATE</span>
+    <span class="n">padding</span> <span class="o">=</span> <span class="o">-</span><span class="n">notes</span><span class="o">.</span><span class="n">size</span> <span class="o">%</span> <span class="n">block</span>
+    <span class="n">blocks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">notes</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">padding</span><span class="p">),</span> <span class="n">constant_values</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">block</span><span class="p">)</span>
+    <span class="n">voiced</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">blocks</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">voiced</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No voiced frames found in y."</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmedian</span><span class="p">(</span><span class="n">blocks</span><span class="p">[</span><span class="n">voiced</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="findmusic.matching"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="findmusic.matching.match_score" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">match_score</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>허밍된 일부분의 기준 멜로디의 특정 구간과 얼마나 일치하는지 점수를 매김.
+부분 시퀀스 DTW(Dynamic Time Warping)를 사용하므로, 쿼리가 기준 멜로디의 일부 구간만 일치해도 됨(키 차이도 이 함수에서 처리)</p>
+
+
+<details class="인자" open>
+  <summary>인자</summary>
+  <p>query (numpy.ndarray): pitch.extract_melody 에서 추출된 멜로디
+reference (numpy.ndarray): database.build_reference 에서 생성된 기준 멜로디</p>
+</details>
+
+<details class="리턴값" open>
+  <summary>리턴값</summary>
+  <p>float: 0.0에서 100.0 사이 유사도 점수. 잘 없지만 완전히 동일하다면 100.0을 반환</p>
+</details>
+
+<details class="에러처리" open>
+  <summary>에러처리</summary>
+  <p>ValueError: 두 멜로디 중 하나라도 비어있을 때</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/findmusic/matching.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">match_score</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">reference</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    허밍된 일부분의 기준 멜로디의 특정 구간과 얼마나 일치하는지 점수를 매김.</span>
+<span class="sd">    부분 시퀀스 DTW(Dynamic Time Warping)를 사용하므로, 쿼리가 기준 멜로디의 일부 구간만 일치해도 됨(키 차이도 이 함수에서 처리)</span>
+
+<span class="sd">    인자:</span>
+<span class="sd">        query (numpy.ndarray): pitch.extract_melody 에서 추출된 멜로디</span>
+<span class="sd">        reference (numpy.ndarray): database.build_reference 에서 생성된 기준 멜로디</span>
+
+<span class="sd">    리턴값:</span>
+<span class="sd">        float: 0.0에서 100.0 사이 유사도 점수. 잘 없지만 완전히 동일하다면 100.0을 반환</span>
+
+<span class="sd">    에러처리:</span>
+<span class="sd">        ValueError: 두 멜로디 중 하나라도 비어있을 때</span>
+<span class="sd">    """</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">normalize_melody</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">normalize_melody</span><span class="p">(</span><span class="n">reference</span><span class="p">)</span>
+
+    <span class="c1"># 일부 구간만 부르면 중앙값이 곡 전체랑 달라서 키를 한 칸씩 옮겨보면서 제일 잘 맞는 키 찾기</span>
+    <span class="n">cost</span><span class="p">,</span> <span class="n">key</span> <span class="o">=</span> <span class="nb">min</span><span class="p">((</span><span class="n">_dtw_cost</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">k</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">KEY_SHIFTS</span><span class="p">)</span>
+
+    <span class="c1"># 반음 사이로 부른 경우(예: +5.3) 맞춰진 경로에서 실제 차이로 한 번 더 보정</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">wp</span> <span class="o">=</span> <span class="n">_dtw_cost</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+    <span class="n">offset</span> <span class="o">=</span> <span class="n">key</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="n">wp</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]]</span> <span class="o">-</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">wp</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]]</span> <span class="o">+</span> <span class="n">key</span><span class="p">)))</span>
+    <span class="n">cost</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="n">_dtw_cost</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">offset</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="mf">100.0</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">cost</span> <span class="o">/</span> <span class="n">MAX_COST</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="findmusic.matching.normalize_melody" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">normalize_melody</span><span class="p">(</span><span class="n">melody</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>멜로디 중간값(median) 음높이가 0이 되도록 이동시킴</p>
+
+
+<details class="인자" open>
+  <summary>인자</summary>
+  <p>melody (Sequence[float]): 프레임당 하나의 값을 가지는 MIDI 음표 번호</p>
+</details>
+
+<details class="리턴값" open>
+  <summary>리턴값</summary>
+  <p>numpy.ndarray: 중앙값이 0.0이 되도록 이동된 멜로디 배열</p>
+</details>
+
+<details class="에러처리" open>
+  <summary>에러처리</summary>
+  <p>ValueError: melody가 비어있는 경우</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/findmusic/matching.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">normalize_melody</span><span class="p">(</span><span class="n">melody</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    멜로디 중간값(median) 음높이가 0이 되도록 이동시킴</span>
+
+<span class="sd">    인자:</span>
+<span class="sd">        melody (Sequence[float]): 프레임당 하나의 값을 가지는 MIDI 음표 번호</span>
+
+<span class="sd">    리턴값:</span>
+<span class="sd">        numpy.ndarray: 중앙값이 0.0이 되도록 이동된 멜로디 배열</span>
+
+<span class="sd">    에러처리:</span>
+<span class="sd">        ValueError: melody가 비어있는 경우</span>
+<span class="sd">    """</span>
+    <span class="n">notes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">melody</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">notes</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"melody가 비어있음"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">notes</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="findmusic.matching.rank_songs" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">rank_songs</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">database</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>DB내의 모든 노래를 match_score 기준으로 순위 매김.</p>
+
+
+<details class="인자" open>
+  <summary>인자</summary>
+  <p>query (numpy.ndarray): pitch.extract_melody에서 추출된 멜로디
+database (list[dict]): database.load_database에서 불러온 노래 목록
+top_k (int): 반환할 상위 결과 개수</p>
+</details>
+
+<details class="리턴값" open>
+  <summary>리턴값</summary>
+  <p>list[dict]: id, title, artist, url, score 키를 포함하는 최대 top_k개 딕셔너리 리스트(점수 높은 순)</p>
+</details>
+
+<details class="에러처리" open>
+  <summary>에러처리</summary>
+  <p>ValueError: database가 비어있거나 top_k가 1미만</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/findmusic/matching.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rank_songs</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">database</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    DB내의 모든 노래를 match_score 기준으로 순위 매김.</span>
+
+<span class="sd">    인자:</span>
+<span class="sd">        query (numpy.ndarray): pitch.extract_melody에서 추출된 멜로디</span>
+<span class="sd">        database (list[dict]): database.load_database에서 불러온 노래 목록</span>
+<span class="sd">        top_k (int): 반환할 상위 결과 개수</span>
+
+<span class="sd">    리턴값:</span>
+<span class="sd">        list[dict]: id, title, artist, url, score 키를 포함하는 최대 top_k개 딕셔너리 리스트(점수 높은 순)</span>
+
+<span class="sd">    에러처리:</span>
+<span class="sd">        ValueError: database가 비어있거나 top_k가 1미만</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">database</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"database가 비어있음"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">top_k</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"top_k는 1 이상이어야 함"</span><span class="p">)</span>
+
+    <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">song</span> <span class="ow">in</span> <span class="n">database</span><span class="p">:</span>
+        <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s2">"id"</span><span class="p">:</span> <span class="n">song</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span>
+            <span class="s2">"title"</span><span class="p">:</span> <span class="n">song</span><span class="p">[</span><span class="s2">"title"</span><span class="p">],</span>
+            <span class="s2">"artist"</span><span class="p">:</span> <span class="n">song</span><span class="p">[</span><span class="s2">"artist"</span><span class="p">],</span>
+            <span class="s2">"url"</span><span class="p">:</span> <span class="n">song</span><span class="p">[</span><span class="s2">"url"</span><span class="p">],</span>
+            <span class="s2">"score"</span><span class="p">:</span> <span class="n">match_score</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">song</span><span class="p">[</span><span class="s2">"melody"</span><span class="p">]),</span>
+        <span class="p">})</span>
+
+    <span class="c1"># 점수 높은 순, 점수가 같으면 DB에 들어있는 순서 유지</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="s2">"score"</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">results</span><span class="p">[:</span><span class="n">top_k</span><span class="p">]</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="findmusic.database"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="findmusic.database.build_reference" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">build_reference</span><span class="p">(</span><span class="n">midi_path</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>MIDI 파일의 멜로디를 기준 멜로디로 읽어옴</p>
+
+
+<details class="인자" open>
+  <summary>인자</summary>
+  <p>midi_path (str값, pathlib.Path): 단선율 멜로디(.mid) 파일 경로</p>
+</details>
+
+<details class="리턴값" open>
+  <summary>리턴값</summary>
+  <p>numpy.ndarray: FRAME_RATE 간격으로 추출된 쉼표가 제거되어 있는 MIDI 음표 번호의 1차원 float.</p>
+</details>
+
+<details class="에러처리" open>
+  <summary>에러처리</summary>
+  <p>FileNotFoundError: midi_path 없을 때
+ValueError: 파일에 음표 데이터가 없을 때</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/findmusic/database.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">build_reference</span><span class="p">(</span><span class="n">midi_path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    MIDI 파일의 멜로디를 기준 멜로디로 읽어옴</span>
+
+<span class="sd">    인자:</span>
+<span class="sd">        midi_path (str값, pathlib.Path): 단선율 멜로디(.mid) 파일 경로</span>
+
+<span class="sd">    리턴값:</span>
+<span class="sd">        numpy.ndarray: FRAME_RATE 간격으로 추출된 쉼표가 제거되어 있는 MIDI 음표 번호의 1차원 float.</span>
+
+<span class="sd">    에러처리:</span>
+<span class="sd">        FileNotFoundError: midi_path 없을 때</span>
+<span class="sd">        ValueError: 파일에 음표 데이터가 없을 때</span>
+<span class="sd">    """</span>
+    <span class="n">midi_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">midi_path</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">midi_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="n">midi_path</span><span class="p">)</span>
+
+    <span class="n">midi</span> <span class="o">=</span> <span class="n">pretty_midi</span><span class="o">.</span><span class="n">PrettyMIDI</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">midi_path</span><span class="p">))</span>
+
+    <span class="n">tracks</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">inst</span> <span class="k">for</span> <span class="n">inst</span> <span class="ow">in</span> <span class="n">midi</span><span class="o">.</span><span class="n">instruments</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">inst</span><span class="o">.</span><span class="n">is_drum</span> <span class="ow">and</span> <span class="n">inst</span><span class="o">.</span><span class="n">notes</span>
+    <span class="p">]</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">tracks</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"MIDI file has no notes"</span><span class="p">)</span>
+
+    <span class="n">track</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">tracks</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">inst</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">notes</span><span class="p">))</span>
+
+    <span class="n">times</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span>
+        <span class="nb">int</span><span class="p">(</span><span class="n">midi</span><span class="o">.</span><span class="n">get_end_time</span><span class="p">()</span> <span class="o">*</span> <span class="n">FRAME_RATE</span><span class="p">)</span>
+    <span class="p">)</span> <span class="o">/</span> <span class="n">FRAME_RATE</span>
+
+    <span class="n">melody</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span><span class="p">:</span>
+        <span class="n">sounding</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">note</span><span class="o">.</span><span class="n">pitch</span> <span class="k">for</span> <span class="n">note</span> <span class="ow">in</span> <span class="n">track</span><span class="o">.</span><span class="n">notes</span>
+            <span class="k">if</span> <span class="n">note</span><span class="o">.</span><span class="n">start</span> <span class="o">&lt;=</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">note</span><span class="o">.</span><span class="n">end</span>
+        <span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">sounding</span><span class="p">:</span>
+            <span class="n">melody</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">sounding</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">melody</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="findmusic.database.load_database" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">load_database</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>save_database로 저장된 데이터베이스 폴더를 불러옴</p>
+
+
+<details class="인자" open>
+  <summary>인자</summary>
+  <p>path (str값, pathlib.Path): songs.json 및 melodies.npz 파일이 있는 경로</p>
+</details>
+
+<details class="리턴값" open>
+  <summary>리턴값</summary>
+  <p>list[dict]: id, title, artist, url, melody 키를 포함하는 노래별 딕셔너리 리스트</p>
+</details>
+
+<details class="에러처리" open>
+  <summary>에러처리</summary>
+  <p>FileNotFoundError: 두 파일 중 하나라도 누락되었을 때</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/findmusic/database.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_database</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    save_database로 저장된 데이터베이스 폴더를 불러옴</span>
+
+<span class="sd">    인자:</span>
+<span class="sd">        path (str값, pathlib.Path): songs.json 및 melodies.npz 파일이 있는 경로</span>
+
+<span class="sd">    리턴값:</span>
+<span class="sd">        list[dict]: id, title, artist, url, melody 키를 포함하는 노래별 딕셔너리 리스트</span>
+
+<span class="sd">    에러처리:</span>
+<span class="sd">        FileNotFoundError: 두 파일 중 하나라도 누락되었을 때</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+
+    <span class="n">songs_path</span> <span class="o">=</span> <span class="n">path</span> <span class="o">/</span> <span class="s2">"songs.json"</span>
+    <span class="n">melodies_path</span> <span class="o">=</span> <span class="n">path</span> <span class="o">/</span> <span class="s2">"melodies.npz"</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">songs_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="n">songs_path</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">melodies_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="n">melodies_path</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">songs_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">metadata</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+    <span class="n">songs</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">melodies_path</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">data</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">song</span> <span class="ow">in</span> <span class="n">metadata</span><span class="p">:</span>
+            <span class="n">songs</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                <span class="s2">"id"</span><span class="p">:</span> <span class="n">song</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span>
+                <span class="s2">"title"</span><span class="p">:</span> <span class="n">song</span><span class="p">[</span><span class="s2">"title"</span><span class="p">],</span>
+                <span class="s2">"artist"</span><span class="p">:</span> <span class="n">song</span><span class="p">[</span><span class="s2">"artist"</span><span class="p">],</span>
+                <span class="s2">"url"</span><span class="p">:</span> <span class="n">song</span><span class="p">[</span><span class="s2">"url"</span><span class="p">],</span>
+                <span class="s2">"melody"</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="n">song</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span>
+            <span class="p">})</span>
+
+    <span class="k">return</span> <span class="n">songs</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="findmusic.database.save_database" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">save_database</span><span class="p">(</span><span class="n">songs</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>노래 데이터를 DB 폴더에 저장함</p>
+
+
+<details class="인자" open>
+  <summary>인자</summary>
+  <p>songs (list[dict]): id, title, artist, url, melody 키를 포함하는 딕셔너리 리스트
+path (str값, pathlib.Path): 데이터 저장하는 폴더 경로, 폴더가 없으면 생성</p>
+</details>
+
+<details class="리턴값" open>
+  <summary>리턴값</summary>
+  <p>pathlib.Path: 데이터가 저장된 폴더 경로</p>
+</details>
+
+<details class="에러처리" open>
+  <summary>에러처리</summary>
+  <p>ValueError: 두 개 이상의 노래가 같은 id일 때</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/findmusic/database.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">save_database</span><span class="p">(</span><span class="n">songs</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    노래 데이터를 DB 폴더에 저장함</span>
+
+<span class="sd">    인자:</span>
+<span class="sd">        songs (list[dict]): id, title, artist, url, melody 키를 포함하는 딕셔너리 리스트</span>
+<span class="sd">        path (str값, pathlib.Path): 데이터 저장하는 폴더 경로, 폴더가 없으면 생성</span>
+
+<span class="sd">    리턴값:</span>
+<span class="sd">        pathlib.Path: 데이터가 저장된 폴더 경로</span>
+
+<span class="sd">    에러처리:</span>
+<span class="sd">        ValueError: 두 개 이상의 노래가 같은 id일 때</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">path</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">song</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">song</span> <span class="ow">in</span> <span class="n">songs</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ids</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Duplicate song IDs"</span><span class="p">)</span>
+
+    <span class="n">metadata</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">melodies</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">for</span> <span class="n">song</span> <span class="ow">in</span> <span class="n">songs</span><span class="p">:</span>
+        <span class="n">metadata</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s2">"id"</span><span class="p">:</span> <span class="n">song</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span>
+            <span class="s2">"title"</span><span class="p">:</span> <span class="n">song</span><span class="p">[</span><span class="s2">"title"</span><span class="p">],</span>
+            <span class="s2">"artist"</span><span class="p">:</span> <span class="n">song</span><span class="p">[</span><span class="s2">"artist"</span><span class="p">],</span>
+            <span class="s2">"url"</span><span class="p">:</span> <span class="n">song</span><span class="p">[</span><span class="s2">"url"</span><span class="p">],</span>
+        <span class="p">})</span>
+
+        <span class="n">melodies</span><span class="p">[</span><span class="n">song</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+            <span class="n">song</span><span class="p">[</span><span class="s2">"melody"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span>
+        <span class="p">)</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span> <span class="o">/</span> <span class="s2">"songs.json"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">np</span><span class="o">.</span><span class="n">savez_compressed</span><span class="p">(</span>
+        <span class="n">path</span> <span class="o">/</span> <span class="s2">"melodies.npz"</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">melodies</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">path</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="findmusic.constants"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="findmusic.constants.FMAX_HZ" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">FMAX_HZ</span> <span class="o">=</span> <span class="mf">1047.0</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>pitch extraction 시에 사용할 최고 음높이(C6, float)</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="findmusic.constants.FMIN_HZ" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">FMIN_HZ</span> <span class="o">=</span> <span class="mf">65.0</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>pitch extraction 시에 사용할 최저 음높이(C2, float)</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="findmusic.constants.FRAME_RATE" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">FRAME_RATE</span> <span class="o">=</span> <span class="mi">10</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>초당 멜로디 프레임 수; 검색 멜로디, 기준 멜로디가 사용함(int)</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="findmusic.constants.SAMPLE_RATE" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">SAMPLE_RATE</span> <span class="o">=</span> <span class="mi">16000</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>find music 내부 모든 오디오 파형에 적용시키는 샘플링 레이트(Hz, int)</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
