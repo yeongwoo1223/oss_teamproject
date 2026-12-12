@@ -95,3 +95,25 @@ def test_rank_keeps_db_order_on_tie(twinkle):
     db.insert(0, {**db[1], "id": "twinkle_copy"})
     result = rank_songs(twinkle, db, top_k=2)
     assert [r["id"] for r in result] == ["twinkle_copy", "twinkle"]
+
+
+@pytest.mark.parametrize("top_k", [1.5, "3", True])
+def test_rank_top_k_must_be_int(twinkle, top_k):
+    with pytest.raises(ValueError):
+        rank_songs(twinkle, _make_db(twinkle), top_k=top_k)
+
+
+def test_rank_prefers_same_rhythm():
+    # 음 순서는 같고 리듬만 다른 두 곡: 같은 리듬으로 부른 곡이 1위여야 함 (STEP_PENALTY)
+    notes = [60, 67, 69, 67, 65, 64]
+    same_rhythm = np.repeat(np.array(notes, dtype=float), 4)
+    other_rhythm = np.repeat(np.array(notes, dtype=float), [2, 6, 2, 6, 2, 6])
+    db = [
+        {"id": "other", "title": "", "artist": "", "url": "", "melody": other_rhythm},
+        {"id": "same", "title": "", "artist": "", "url": "", "melody": same_rhythm},
+    ]
+
+    result = rank_songs(same_rhythm + 2, db, top_k=2)
+
+    assert result[0]["id"] == "same"
+    assert result[0]["score"] > result[1]["score"]

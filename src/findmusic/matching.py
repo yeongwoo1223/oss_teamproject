@@ -1,4 +1,6 @@
 # 신희찬 님 (노래 매칭시켜주는 핵심 함수)
+import numbers
+
 import librosa
 import numpy as np
 
@@ -7,6 +9,11 @@ MAX_COST = 3.0
 
 # 키 스캔 범위 (한 옥타브 위아래)
 KEY_SHIFTS = range(-12, 13)
+
+# DTW가 음을 늘이거나 줄일 때(대각선이 아닌 이동) 더하는 비용.
+# 0이면 리듬을 완전히 무시해서 짧은 허밍에서 음 순서만 비슷한 곡과 동점이 남.
+# 샘플 5곡 8음 구간: 0 -> 정답 27/32(동점 5), 0.05 -> 32/32. 2배 느리게 불러도 99점 이상 유지
+STEP_PENALTY = 0.05
 
 
 def normalize_melody(melody):
@@ -28,12 +35,19 @@ def normalize_melody(melody):
     return notes - np.median(notes)
 
 
-def _dtw_cost(q, r, offset):
+def _dtw_cost(q, r, offset, backtrack=True):
     # r을 offset만큼 올린 뒤 q와 DTW로 맞췄을 때 프레임당 평균 음 차이
     # 허밍이 원곡보다 길면 부분 매칭이 안 돼서 전체 DTW로 계산
+    # 경로(wp)가 필요 없을 때는 backtrack=False로 계산 시간을 줄임
     subseq = len(q) <= len(r)
     C = np.abs(q[:, None] - (r + offset)[None, :])
-    D, wp = librosa.sequence.dtw(C=C, subseq=subseq, backtrack=True)
+    result = librosa.sequence.dtw(
+        C=C,
+        subseq=subseq,
+        backtrack=backtrack,
+        weights_add=np.array([0.0, STEP_PENALTY, STEP_PENALTY]),
+    )
+    D, wp = result if backtrack else (result, None)
     total = D[-1].min() if subseq else D[-1, -1]
     return total / len(q), wp
 
@@ -57,12 +71,12 @@ def match_score(query, reference):
     r = normalize_melody(reference)
 
     # 일부 구간만 부르면 중앙값이 곡 전체랑 달라서 키를 한 칸씩 옮겨보면서 제일 잘 맞는 키 찾기
-    cost, key = min((_dtw_cost(q, r, k)[0], k) for k in KEY_SHIFTS)
+    cost, key = min((_dtw_cost(q, r, k, backtrack=False)[0], k) for k in KEY_SHIFTS)
 
     # 반음 사이로 부른 경우(예: +5.3) 맞춰진 경로에서 실제 차이로 한 번 더 보정
     _, wp = _dtw_cost(q, r, key)
     offset = key + float(np.median(q[wp[:, 0]] - (r[wp[:, 1]] + key)))
-    cost = min(cost, _dtw_cost(q, r, offset)[0])
+    cost = min(cost, _dtw_cost(q, r, offset, backtrack=False)[0])
 
     return float(100.0 * max(0.0, 1.0 - cost / MAX_COST))
 
@@ -80,12 +94,12 @@ def rank_songs(query, database, top_k=3):
         list[dict]: id, title, artist, url, score 키를 포함하는 최대 top_k개 딕셔너리 리스트(점수 높은 순)
 
     에러처리:
-        ValueError: database가 비어있거나 top_k가 1미만
+        ValueError: database가 비어있거나 top_k가 1 이상의 정수가 아닐 때
     """
     if not database:
         raise ValueError("database가 비어있음")
-    if top_k < 1:
-        raise ValueError("top_k는 1 이상이어야 함")
+    if isinstance(top_k, bool) or not isinstance(top_k, numbers.Integral) or top_k < 1:
+        raise ValueError("top_k는 1 이상의 정수여야 함")
 
     results = []
     for song in database:
