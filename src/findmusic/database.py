@@ -1,4 +1,4 @@
-
+# 이호천 님 (DB 밑바탕)
 import json
 from pathlib import Path
 
@@ -7,37 +7,49 @@ import pretty_midi
 
 from .constants import FRAME_RATE
 
+SONG_KEYS = ("id", "title", "artist", "url")
 
-def build_reference(midi_path):
+
+def build_reference(midi_path, track=None):
     """
     MIDI 파일의 멜로디를 기준 멜로디로 읽어옴
 
     인자:
-        midi_path (str값, pathlib.Path): 단선율 멜로디(.mid) 파일 경로
+        midi_path (str값, pathlib.Path): 멜로디가 들어 있는 MIDI(.mid) 파일 경로
+        track (int, str, None): 멜로디로 쓸 트랙. 정수면 midi.instruments 순서(0부터), 문자열이면 트랙 이름.
+            None이면 드럼을 뺀 트랙 중 음 높이 중앙값이 가장 높은 트랙을 고름(보통 멜로디 트랙)
 
     리턴값:
         numpy.ndarray: FRAME_RATE 간격으로 추출된 쉼표가 제거되어 있는 MIDI 음표 번호의 1차원 float.
+            같은 시각에 여러 음이 울리면 가장 높은 음을 씀
 
     에러처리:
         FileNotFoundError: midi_path 없을 때
-        ValueError: 파일에 음표 데이터가 없을 때
+        ValueError: MIDI 파일을 읽을 수 없을 때, 음표가 없을 때,
+            track에 해당하는 트랙이 없거나 드럼 또는 빈 트랙일 때
     """
     midi_path = Path(midi_path)
 
-    if not midi_path.exists():
-        raise FileNotFoundError(midi_path)
+    if not midi_path.is_file():
+        raise FileNotFoundError(f"MIDI file not found: {midi_path}")
 
-    midi = pretty_midi.PrettyMIDI(str(midi_path))
+    try:
+        midi = pretty_midi.PrettyMIDI(str(midi_path))
+    except Exception as exc:
+        raise ValueError(f"Could not read MIDI file: {midi_path}") from exc
 
-    tracks = [
-        inst for inst in midi.instruments
-        if not inst.is_drum and inst.notes
-    ]
-
-    if not tracks:
-        raise ValueError("MIDI file has no notes")
-
-    track = max(tracks, key=lambda inst: len(inst.notes))
+    if track is None:
+        tracks = [
+            inst for inst in midi.instruments
+            if not inst.is_drum and inst.notes
+        ]
+        if not tracks:
+            raise ValueError(f"No notes in MIDI file: {midi_path}")
+        melody_track = max(
+            tracks, key=lambda inst: np.median([note.pitch for note in inst.notes])
+        )
+    else:
+        melody_track = _select_track(midi, track, midi_path)
 
     times = np.arange(
         int(midi.get_end_time() * FRAME_RATE)
@@ -47,7 +59,7 @@ def build_reference(midi_path):
 
     for t in times:
         sounding = [
-            note.pitch for note in track.notes
+            note.pitch for note in melody_track.notes
             if note.start <= t < note.end
         ]
 
@@ -55,6 +67,54 @@ def build_reference(midi_path):
             melody.append(max(sounding))
 
     return np.asarray(melody, dtype=float)
+
+
+def _select_track(midi, track, midi_path):
+    # track 인자(번호 또는 이름)에 해당하는 트랙을 찾음
+    if isinstance(track, str):
+        named = [inst for inst in midi.instruments if inst.name == track]
+        if not named:
+            raise ValueError(f"No track named {track!r} in {midi_path}")
+        selected = named[0]
+    else:
+        try:
+            selected = midi.instruments[track]
+        except (IndexError, TypeError) as exc:
+            raise ValueError(f"No track {track!r} in {midi_path}") from exc
+
+    if selected.is_drum or not selected.notes:
+        raise ValueError(f"Track {track!r} in {midi_path} is a drum track or has no notes")
+
+    return selected
+
+
+def _check_songs(songs):
+    # save_database에 넘어온 곡 목록을 파일을 쓰기 전에 모두 검사함
+    if not songs:
+        raise ValueError("songs must not be empty")
+
+    seen = set()
+
+    for i, song in enumerate(songs):
+        if not isinstance(song, dict):
+            raise ValueError(f"song {i} must be a dict")
+
+        missing = [key for key in SONG_KEYS + ("melody",) if key not in song]
+        if missing:
+            raise ValueError(f"song {i} is missing keys: {missing}")
+
+        song_id = song["id"]
+        if not isinstance(song_id, str) or not song_id:
+            raise ValueError(f"song {i}: id must be a non-empty string")
+        if song_id == "file":
+            raise ValueError('song id "file" cannot be used (argument name of np.savez_compressed)')
+        if song_id in seen:
+            raise ValueError(f"Duplicate song id: {song_id}")
+        seen.add(song_id)
+
+        melody = np.asarray(song["melody"], dtype=float)
+        if melody.ndim != 1 or melody.size == 0 or not np.isfinite(melody).all():
+            raise ValueError(f"song {song_id}: melody must be a non-empty 1-D array of finite numbers")
 
 
 def save_database(songs, path):
@@ -69,26 +129,20 @@ def save_database(songs, path):
         pathlib.Path: 데이터가 저장된 폴더 경로
 
     에러처리:
-        ValueError: 두 개 이상의 노래가 같은 id일 때
+        ValueError: songs가 비었을 때, 키가 빠졌을 때, id가 겹치거나 빈 문자열·"file"·문자열이 아닐 때,
+            melody가 비었거나 1차원 숫자 배열이 아닐 때 (오류가 나면 폴더와 파일을 만들지 않음)
     """
+    songs = list(songs)
+    _check_songs(songs)
+
     path = Path(path)
     path.mkdir(parents=True, exist_ok=True)
-
-    ids = [song["id"] for song in songs]
-
-    if len(ids) != len(set(ids)):
-        raise ValueError("Duplicate song IDs")
 
     metadata = []
     melodies = {}
 
     for song in songs:
-        metadata.append({
-            "id": song["id"],
-            "title": song["title"],
-            "artist": song["artist"],
-            "url": song["url"],
-        })
+        metadata.append({key: song[key] for key in SONG_KEYS})
 
         melodies[song["id"]] = np.asarray(
             song["melody"], dtype=float
@@ -117,30 +171,35 @@ def load_database(path):
 
     에러처리:
         FileNotFoundError: 두 파일 중 하나라도 누락되었을 때
+        ValueError: songs.json이 곡 목록이 아니거나, melodies.npz에 없는 곡이 있을 때
     """
     path = Path(path)
 
     songs_path = path / "songs.json"
     melodies_path = path / "melodies.npz"
 
-    if not songs_path.exists():
-        raise FileNotFoundError(songs_path)
+    if not songs_path.is_file():
+        raise FileNotFoundError(f"Database file not found: {songs_path}")
 
-    if not melodies_path.exists():
-        raise FileNotFoundError(melodies_path)
+    if not melodies_path.is_file():
+        raise FileNotFoundError(f"Database file not found: {melodies_path}")
 
     with open(songs_path, "r", encoding="utf-8") as f:
         metadata = json.load(f)
 
+    if not isinstance(metadata, list):
+        raise ValueError(f"{songs_path} must contain a list of songs")
+
     songs = []
 
     with np.load(melodies_path, allow_pickle=False) as data:
+        missing = [song["id"] for song in metadata if song["id"] not in data.files]
+        if missing:
+            raise ValueError(f"{melodies_path} has no melody for: {missing}")
+
         for song in metadata:
             songs.append({
-                "id": song["id"],
-                "title": song["title"],
-                "artist": song["artist"],
-                "url": song["url"],
+                **{key: song[key] for key in SONG_KEYS},
                 "melody": data[song["id"]].copy(),
             })
 
