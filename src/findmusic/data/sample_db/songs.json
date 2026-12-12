@@ -1,0 +1,68 @@
+[
+  {
+    "id": "twinkle",
+    "title": "Twinkle Twinkle Little Star",
+    "artist": "Traditional",
+    "url": "https://en.wikipedia.org/wiki/Twinkle,_Twinkle,_Little_Star"
+  },
+  {
+    "id": "mary",
+    "title": "Mary Had a Little Lamb",
+    "artist": "Traditional",
+    "url": "https://en.wikipedia.org/wiki/Mary_Had_a_Little_Lamb"
+  },
+  {
+    "id": "london",
+    "title": "London Bridge Is Falling Down",
+    "artist": "Traditional",
+    "url": "https://en.wikipedia.org/wiki/London_Bridge_Is_Falling_Down"
+  },
+  {
+    "id": "frere",
+    "title": "Frère Jacques",
+    "artist": "Traditional",
+    "url": "https://en.wikipedia.org/wiki/Fr%C3%A8re_Jacques"
+  },
+  {
+    "id": "ode",
+    "title": "Ode to Joy",
+    "artist": "Ludwig van Beethoven",
+    "url": "https://en.wikipedia.org/wiki/Ode_to_Joy"
+  },
+  {
+    "id": "happy_birthday",
+    "title": "Happy Birthday to You",
+    "artist": "Patty Hill, Mildred J. Hill",
+    "url": "https://en.wikipedia.org/wiki/Happy_Birthday_to_You"
+  },
+  {
+    "id": "jingle_bells",
+    "title": "Jingle Bells",
+    "artist": "James Lord Pierpont",
+    "url": "https://en.wikipedia.org/wiki/Jingle_Bells"
+  },
+  {
+    "id": "row_boat",
+    "title": "Row, Row, Row Your Boat",
+    "artist": "Traditional",
+    "url": "https://en.wikipedia.org/wiki/Row,_Row,_Row_Your_Boat"
+  },
+  {
+    "id": "old_macdonald",
+    "title": "Old MacDonald Had a Farm",
+    "artist": "Traditional",
+    "url": "https://en.wikipedia.org/wiki/Old_MacDonald_Had_a_Farm"
+  },
+  {
+    "id": "fur_elise",
+    "title": "Für Elise",
+    "artist": "Ludwig van Beethoven",
+    "url": "https://en.wikipedia.org/wiki/F%C3%BCr_Elise"
+  },
+  {
+    "id": "nachtmusik",
+    "title": "Eine kleine Nachtmusik",
+    "artist": "Wolfgang Amadeus Mozart",
+    "url": "https://en.wikipedia.org/wiki/Eine_kleine_Nachtmusik"
+  }
+]
