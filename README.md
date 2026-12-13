@@ -120,11 +120,11 @@ GitHub Actions(`.github/workflows/tests.yml`)가 모든 PR과 main push에서 �
 
 | 이름 | GitHub | 역할 |
 |---|---|---|
-| 김영우 | [yeongwoo1223](https://github.com/yeongwoo1223) | 팀장, `core.py`(find_song), 앱 `app.py` |
-| 김기민 | [knsino0471](https://github.com/knsino0471) | `audio.py`, 앱 `recorder.py` |
-| 반영석 | [bahnys1104erica-create](https://github.com/bahnys1104erica-create) | `pitch.py`, 앱 `melody_plot.py` |
-| 신희찬 | [shinhchn](https://github.com/shinhchn) | `matching.py`, 앱 `results_view.py` |
-| 이호천 | [js71607957](https://github.com/js71607957) | `database.py`, 앱 `song_db.py` |
+| 김영우 | [yeongwoo1223](https://github.com/yeongwoo1223) | 팀장, `core.py`(find_song), 앱 `app.py`·`results_view.py` |
+| 김기민 | [knsino0471](https://github.com/knsino0471) | `audio.py` |
+| 반영석 | [bahnys1104erica-create](https://github.com/bahnys1104erica-create) | `pitch.py` |
+| 신희찬 | [shinhchn](https://github.com/shinhchn) | `matching.py` |
+| 이호천 | [js71607957](https://github.com/js71607957) | `database.py`, 앱 `song_db.py`·`recorder.py`·`melody_plot.py` |
 
 **협업 방식**: 이슈 → 브랜치 → PR → 리뷰어 2명 이상 승인 → 머지. 자세한 규칙은 [team-rules.md](docs/team-rules.md)를 참고
 
