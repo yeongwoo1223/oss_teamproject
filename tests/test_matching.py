@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from findmusic import match_score, normalize_melody, rank_songs
+from findmusic import match_score, matching, normalize_melody, rank_songs
 
 
 # normalize_melody
@@ -117,3 +117,31 @@ def test_rank_prefers_same_rhythm():
 
     assert result[0]["id"] == "same"
     assert result[0]["score"] > result[1]["score"]
+
+
+# _dtw_cost: 음을 늘이거나 줄일 때마다 STEP_PENALTY가 더해지는지 (전체 DTW, 부분 DTW 둘 다)
+@pytest.mark.parametrize("query, reference, stretches", [
+    ([0.0, 0.0, 1.0, 1.0], [0.0, 1.0], 2),        # 허밍이 원곡보다 김 -> subseq=False, 두 번 늘림
+    ([0.0, 0.0, 1.0], [5.0, 0.0, 1.0, 5.0], 1),   # 허밍이 짧음 -> subseq=True, 한 번 늘림
+    ([0.0, 1.0], [5.0, 0.0, 1.0, 5.0], 0),        # 원곡에 그대로 들어 있음 -> 비용 0
+])
+def test_dtw_cost_adds_step_penalty(query, reference, stretches):
+    q = np.array(query)
+    r = np.array(reference)
+
+    cost, path = matching._dtw_cost(q, r, 0)
+    assert cost == pytest.approx(stretches * matching.STEP_PENALTY / len(q))
+    assert path is not None
+
+    # backtrack=False는 경로만 안 만들고 비용은 같아야 함
+    fast_cost, fast_path = matching._dtw_cost(q, r, 0, backtrack=False)
+    assert fast_cost == pytest.approx(cost)
+    assert fast_path is None
+
+
+# 패널티를 0으로 두면 늘린 경로의 비용도 0 (비용이 패널티에서 나온다는 확인)
+def test_dtw_cost_without_penalty(monkeypatch):
+    monkeypatch.setattr(matching, "STEP_PENALTY", 0.0)
+
+    cost, _ = matching._dtw_cost(np.array([0.0, 0.0, 1.0, 1.0]), np.array([0.0, 1.0]), 0)
+    assert cost == 0.0
