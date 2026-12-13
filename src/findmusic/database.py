@@ -1,5 +1,6 @@
 # 이호천 님 (DB 밑바탕)
 import json
+import numbers
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,7 @@ def build_reference(midi_path, track=None):
 
     인자:
         midi_path (str값, pathlib.Path): 멜로디가 들어 있는 MIDI(.mid) 파일 경로
-        track (int, str, None): 멜로디로 쓸 트랙. 정수면 midi.instruments 순서(0부터), 문자열이면 트랙 이름.
+        track (int, str, None): 멜로디로 쓸 트랙. 정수면 midi.instruments 순서(0부터, 음수는 안 됨), 문자열이면 트랙 이름.
             None이면 드럼을 뺀 트랙 중 음 높이 중앙값이 가장 높은 트랙을 고름(보통 멜로디 트랙)
 
     리턴값:
@@ -26,7 +27,7 @@ def build_reference(midi_path, track=None):
     에러처리:
         FileNotFoundError: midi_path 없을 때
         ValueError: MIDI 파일을 읽을 수 없을 때, 음표가 없을 때,
-            track에 해당하는 트랙이 없거나 드럼 또는 빈 트랙일 때
+            track이 음수이거나 해당하는 트랙이 없거나 드럼 또는 빈 트랙일 때
     """
     midi_path = Path(midi_path)
 
@@ -77,6 +78,8 @@ def _select_track(midi, track, midi_path):
             raise ValueError(f"No track named {track!r} in {midi_path}")
         selected = named[0]
     else:
+        if isinstance(track, numbers.Integral) and track < 0:
+            raise ValueError(f"Track number must be 0 or greater: {track}")
         try:
             selected = midi.instruments[track]
         except (IndexError, TypeError) as exc:
@@ -89,7 +92,7 @@ def _select_track(midi, track, midi_path):
 
 
 def _check_songs(songs):
-    # save_database에 넘어온 곡 목록을 파일을 쓰기 전에 모두 검사함
+    # 곡 목록을 검사함 (save_database는 파일을 쓰기 전에, load_database는 불러온 뒤에 씀)
     if not songs:
         raise ValueError("songs must not be empty")
 
@@ -171,7 +174,8 @@ def load_database(path):
 
     에러처리:
         FileNotFoundError: 두 파일 중 하나라도 누락되었을 때
-        ValueError: songs.json이 곡 목록이 아니거나, melodies.npz에 없는 곡이 있을 때
+        ValueError: songs.json이 곡 목록이 아니거나, 곡 항목이 딕셔너리가 아니거나 키가 빠졌을 때,
+            melodies.npz에 없는 곡이 있을 때, id가 겹치거나 멜로디가 비었을 때 (save_database와 같은 검사)
     """
     path = Path(path)
 
@@ -190,6 +194,13 @@ def load_database(path):
     if not isinstance(metadata, list):
         raise ValueError(f"{songs_path} must contain a list of songs")
 
+    for i, song in enumerate(metadata):
+        if not isinstance(song, dict):
+            raise ValueError(f"{songs_path}: song {i} must be an object")
+        missing = [key for key in SONG_KEYS if key not in song]
+        if missing:
+            raise ValueError(f"{songs_path}: song {i} is missing keys: {missing}")
+
     songs = []
 
     with np.load(melodies_path, allow_pickle=False) as data:
@@ -203,4 +214,5 @@ def load_database(path):
                 "melody": data[song["id"]].copy(),
             })
 
+    _check_songs(songs)
     return songs

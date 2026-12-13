@@ -162,3 +162,26 @@ def test_load_database_missing_melody(tmp_path):
 
     with pytest.raises(ValueError):
         load_database(folder)
+
+
+# track 번호가 음수면 뒤에서부터 세지 않고 ValueError
+def test_build_reference_rejects_negative_track(tmp_path):
+    path = _write_midi(tmp_path / "cde.mid", [60, 62, 64])
+
+    with pytest.raises(ValueError):
+        build_reference(path, track=-1)
+
+
+# songs.json의 곡 항목이 잘못되면 ValueError (목록이 아님, 딕셔너리가 아님, 키 누락, id 중복)
+@pytest.mark.parametrize("text", [
+    '{"id": "song1"}',
+    '["song1"]',
+    '[{"id": "song1", "title": "A", "artist": "A"}]',
+    '[{"id": "song1", "title": "A", "artist": "A", "url": ""}, {"id": "song1", "title": "B", "artist": "B", "url": ""}]',
+])
+def test_load_database_rejects_bad_songs_json(tmp_path, text):
+    folder = save_database([_song()], tmp_path / "db")
+    (folder / "songs.json").write_text(text, encoding="utf-8")
+
+    with pytest.raises(ValueError):
+        load_database(folder)
