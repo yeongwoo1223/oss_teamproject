@@ -113,7 +113,7 @@ GitHub Actions(`.github/workflows/tests.yml`)가 모든 PR과 main push에서 �
 | 0.1.0 | 2026-12-13 | [TestPyPI](https://test.pypi.org/project/findmusic/0.1.0/) | 첫 배포: find_song, 샘플 DB 11곡 |
 | 0.1.1 | 2026-12-13 | [TestPyPI](https://test.pypi.org/project/findmusic/0.1.1/) | README 갱신(새 Quick start), 예시 허밍 추가. 코드 변경 없음 |
 
-버전 번호는 `pyproject.toml`의 `version` 한 곳에서 관리하고, Git 태그 `v0.1.0`과 같은 번호를 씁니다.
+버전 번호는 `pyproject.toml`의 `version` 한 곳에서 관리하고, Git 태그 `v버전`과 같은 번호를 씁니다.
 
 ## 8. Team
 
