@@ -1,5 +1,4 @@
-# AI 자동 생성 초안 그대로 놔둬 놓음. 후에 조정
-"""Shared test fixtures. Tests never read or write files in the repository."""
+"""여러 테스트에서 같이 쓰는 fixture. 테스트는 저장소 안의 파일을 읽거나 쓰지 않음"""
 import numpy as np
 import pytest
 import soundfile as sf
@@ -13,9 +12,9 @@ def midi_to_hz(note):
 
 @pytest.fixture
 def make_hum_wav(tmp_path):
-    """Return a function that writes a synthetic hum (sine tones) to a WAV file.
+    """합성 허밍(사인파 음)을 WAV 파일로 쓰는 함수를 반환함
 
-    Usage: path = make_hum_wav([60, 62, 64], seconds_per_note=0.5)
+    사용법: path = make_hum_wav([60, 62, 64], seconds_per_note=0.5)
     """
 
     def _make(notes, seconds_per_note=0.5, sr=SAMPLE_RATE, name="hum.wav"):
@@ -31,6 +30,6 @@ def make_hum_wav(tmp_path):
 
 @pytest.fixture
 def twinkle():
-    """First phrase of 'Twinkle Twinkle Little Star', 2 frames per note."""
+    """반짝반짝 작은 별(Twinkle Twinkle Little Star) 첫 소절, 음마다 2프레임"""
     notes = [60, 60, 67, 67, 69, 69, 67, 65, 65, 64, 64, 62, 62, 60]
     return np.repeat(np.array(notes, dtype=float), 2)
