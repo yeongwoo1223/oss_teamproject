@@ -33,7 +33,7 @@ Python **3.10 이상**이 필요합니다. 가상환경 사용을 권장합니�
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows(Git Bash): source .venv/Scripts/activate
-pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ findmusic==0.1.0
+pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ findmusic==0.1.1
 ```
 
 설치 확인:
@@ -69,7 +69,7 @@ save_database(songs, "my_db")
 print(find_song("hum.wav", "my_db")[0]["title"])
 ```
 
-녹음 여러 개로 정답률을 확인하려면 `python scripts/live_test.py recordings/`를 실행합니다(파일 이름은 `<곡 id>_<이름>.wav`).
+녹음 여러 개로 정답률을 확인하려면 `python scripts/live_test.py examples/` 처럼 폴더를 넘깁니다(파일 이름은 `<곡 id>_<이름>.wav`).
 
 ## 4. Dependencies
 
@@ -111,6 +111,7 @@ GitHub Actions(`.github/workflows/tests.yml`)가 모든 PR과 main push에서 �
 | 버전 | 날짜 | 배포 위치 | 내용 |
 |---|---|---|---|
 | 0.1.0 | 2026-12-13 | [TestPyPI](https://test.pypi.org/project/findmusic/0.1.0/) | 첫 배포: find_song, 샘플 DB 11곡 |
+| 0.1.1 | 2026-12-13 | [TestPyPI](https://test.pypi.org/project/findmusic/0.1.1/) | README 갱신(새 Quick start), 예시 허밍 추가. 코드 변경 없음 |
 
 버전 번호는 `pyproject.toml`의 `version` 한 곳에서 관리하고, Git 태그 `v0.1.0`과 같은 번호를 씁니다.
 
