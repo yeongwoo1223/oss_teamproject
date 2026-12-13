@@ -24,6 +24,8 @@
 
 자세한 내용은 [프로젝트 제안서](docs/proposal.md)를 참고하세요.
 
+샘플 앱: [FindMusic-app](https://github.com/yeongwoo1223/FindMusic-app) (이 라이브러리를 pip로 설치해서 쓰는 명령줄 앱)
+
 ## 2. Installation
 
 Python **3.10 이상**이 필요합니다. 가상환경 사용을 권장합니다.
@@ -44,25 +46,30 @@ python -c "import findmusic; print(findmusic.__all__)"
 
 ## 3. Quick start
 
-**지금 실행할 수 있는 것** (v0.1.0)
+설치하면 저작권이 끝난 11곡의 **샘플 DB**가 함께 들어 있습니다. 저장소의 예시 녹음 `examples/hum_twinkle.wav`("반짝반짝 작은 별" 허밍)로 바로 실행해 볼 수 있습니다.
 
 ```python
+from pathlib import Path
 import findmusic
+from findmusic import find_song
 
-print(findmusic.__all__)    # 공개 함수 목록
-help(findmusic.core)        # 각 함수의 docstring 확인
+sample_db = Path(findmusic.__file__).parent / "data" / "sample_db"
+for song in find_song("examples/hum_twinkle.wav", sample_db, top_k=3):
+    print(song["title"], song["artist"], round(song["score"], 1), song["url"])
 ```
 
-**구현 후 사용 예시** (예정, 함수 이름은 바뀔 수 있음)
+**직접 DB 만들기**: MIDI 파일에서 멜로디를 뽑아 폴더로 저장한 뒤, 그 폴더 경로를 `find_song`에 넘깁니다.
 
 ```python
-from findmusic import load_audio, extract_melody, normalize_melody, rank_songs
+from findmusic import build_reference, find_song, save_database
 
-y = load_audio("hum.wav")                         # 1. 녹음 파일 읽기
-query = normalize_melody(extract_melody(y, sr))       # 2~3. 멜로디 추출, 정규화
-results = rank_songs(query, database="songs/", top_k=3)   # 4. DB와 비교
-print(results[0])   # {'title': ..., 'artist': ..., 'score': 92.4, 'url': ...}
+songs = [{"id": "my_song", "title": "My Song", "artist": "Me",
+          "url": "https://example.com", "melody": build_reference("my_song.mid")}]
+save_database(songs, "my_db")
+print(find_song("hum.wav", "my_db")[0]["title"])
 ```
+
+녹음 여러 개로 정답률을 확인하려면 `python scripts/live_test.py recordings/`를 실행합니다(파일 이름은 `<곡 id>_<이름>.wav`).
 
 ## 4. Dependencies
 
@@ -79,12 +86,14 @@ print(results[0])   # {'title': ..., 'artist': ..., 'score': 92.4, 'url': ...}
 
 ## 5. Tests
 
-테스트는 `tests/` 폴더에 있으며 pytest로 실행합니다. 저장소 루트에서:
+`tests/`에 pytest 테스트 62개가 있습니다. 저장소 루트에서:
 
 ```bash
 pip install -e . pytest
 pytest
 ```
+
+GitHub Actions(`.github/workflows/tests.yml`)가 모든 PR과 main push에서 같은 테스트를 실행합니다. main은 pytest 통과와 승인 2개가 있어야 머지할 수 있습니다.
 
 ## 6. Documentation
 
@@ -99,7 +108,11 @@ pytest
 
 ## 7. Release
 
-TODO (later in this course)
+| 버전 | 날짜 | 배포 위치 | 내용 |
+|---|---|---|---|
+| 0.1.0 | 2026-12-13 | [TestPyPI](https://test.pypi.org/project/findmusic/0.1.0/) | 첫 배포: find_song, 샘플 DB 11곡 |
+
+버전 번호는 `pyproject.toml`의 `version` 한 곳에서 관리하고, Git 태그 `v0.1.0`과 같은 번호를 씁니다.
 
 ## 8. Team
 
@@ -107,11 +120,11 @@ TODO (later in this course)
 
 | 이름 | GitHub | 역할 |
 |---|---|---|
-| 김영우 | [yeongwoo1223](https://github.com/yeongwoo1223) | 팀장 |
-| 김기민 | [knsino0471](https://github.com/knsino0471) | 팀원 |
-| 반영석 | [bahnys1104erica-create](https://github.com/bahnys1104erica-create) | 팀원 |
-| 신희찬 | [shinhchn](https://github.com/shinhchn) | 팀원 |
-| 이호천 | [js71607957](https://github.com/js71607957) | 팀원 |
+| 김영우 | [yeongwoo1223](https://github.com/yeongwoo1223) | 팀장, `core.py`(find_song), 앱 `app.py`·`results_view.py` |
+| 김기민 | [knsino0471](https://github.com/knsino0471) | `audio.py` |
+| 반영석 | [bahnys1104erica-create](https://github.com/bahnys1104erica-create) | `pitch.py` |
+| 신희찬 | [shinhchn](https://github.com/shinhchn) | `matching.py` |
+| 이호천 | [js71607957](https://github.com/js71607957) | `database.py`, 앱 `song_db.py`·`recorder.py`·`melody_plot.py` |
 
 **협업 방식**: 이슈 → 브랜치 → PR → 리뷰어 2명 이상 승인 → 머지. 자세한 규칙은 [team-rules.md](docs/team-rules.md)를 참고
 

@@ -219,3 +219,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 로컬 녹음과 확인용 WAV (커밋하지 않음)
+listen/
+recordings/
